@@ -1,8 +1,8 @@
-SELECT
+SELECT 'DMed' AS "DMed/SS",
     CASE
         WHEN MDSFFNomNominalPersonnelType IS NULL
         THEN 'CIVILIAN'
-        ELSE MDSFFNomNominalPersonnelType
+        ELSE MDSFFNomNominalPersonnelType 
     END AS PersonnelType,
 
     MDSPaidGradeDescription,
@@ -44,3 +44,14 @@ GROUP BY
 ORDER BY
     PersonnelType,
     MDSPaidGradeDescription
+
+
+SELECT case when MDSCivMilLEC = 'M' then 'DMed' else 'SS' end as "DMed/SS",
+MDSAssignmentType,MDSMainTrade,count(*) as PeopleCount
+FROM DMSIX_Data_People.PeopleMasterDataset
+where MDSGenerationDate  like '2026-12%'
+and MDSMainTrade like '%accredited%'
+--and MDSCivMilLEC like 'M%'
+and MDSAssignmentType = 'REGULAR'
+and MDSEmployeeNo is not NULL
+group by MDSCivMilLEC,MDSAssignmentType,MDSMainTrade
