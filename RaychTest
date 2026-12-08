@@ -1,33 +1,4 @@
 SELECT
-    PersonnelType,
-    MDSPaidGradeDescription,
-    COUNT(*) AS PersonnelCount
-
-FROM DMSIX_Data_People.PeopleMasterDataset
-
-WHERE MDSGenerationDate = (
-    SELECT MAX(MDSGenerationDate)
-    FROM DMSIX_Data_People.PeopleMasterDataset
-)
-
-GROUP BY
-    PersonnelType,
-    MDSPaidGradeDescription
-
-ORDER BY
-    PersonnelType,
-    MDSPaidGradeDescription
-
-
-MEDICAL: CIVILIAN MEDICAL PRACTITIONER
-MEDICAL: CIVILIAN DENTAL PRACTITIONER
-MEDICAL: CIVILIAN MEDICAL PRACTITIONER
-MEDICAL: RESPONSIBLE OFFICER - CIVILIAN MEDICAL PRACTITIONER
-Medical: Civilian Dental Practitioner
-Medical: NHS Consultant
-
-
-SELECT
     MDSFFNomNominalPersonnelType,
     MDSPaidGradeDescription,
     COUNT(*) AS PersonnelCount
@@ -38,6 +9,7 @@ WHERE MDSGenerationDate = (
     SELECT MAX(MDSGenerationDate)
     FROM DMSIX_Data_People.PeopleMasterDataset
 )
+AND MDSPaidGradeDescription LIKE '%Medical%'
 
 GROUP BY
     MDSFFNomNominalPersonnelType,
@@ -46,7 +18,3 @@ GROUP BY
 ORDER BY
     MDSFFNomNominalPersonnelType,
     MDSPaidGradeDescription
-
-where 
-MDSPaidGradeDescription like '%Medical%'
-Group by MDSPaidGradeDescription
