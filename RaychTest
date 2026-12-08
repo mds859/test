@@ -1,7 +1,14 @@
-SELECT
+SELECT 
+CASE WHEN MDSFFNomNominalPersonnelType is NULL Then 'CIVILIAN' ELSE MDSFFNomNominalPersonnelType END
+AS MDSFFNomNominalPersonnelType, 
+MDSPaidGradeDescription,
+PersonnelCount 
+FROM(
+SELECT 
     MDSFFNomNominalPersonnelType,
     MDSPaidGradeDescription,
-    COUNT(*) AS PersonnelCount
+
+   COUNT(*) AS PersonnelCount
 
 FROM DMSIX_Data_People.PeopleMasterDataset
 
@@ -9,12 +16,17 @@ WHERE MDSGenerationDate = (
     SELECT MAX(MDSGenerationDate)
     FROM DMSIX_Data_People.PeopleMasterDataset
 )
-AND MDSPaidGradeDescription LIKE '%Medical%'
+AND (MDSPaidGradeDescription LIKE '%Medical: Civilian%'
+OR MDSPaidGradeDescription LIKE '%MEDICAL: NHS CONSULTANT%')
 
 GROUP BY
     MDSFFNomNominalPersonnelType,
-    MDSPaidGradeDescription
+    MDSPaidGradeDescription)
 
-ORDER BY
-    MDSFFNomNominalPersonnelType,
-    MDSPaidGradeDescription
+--ORDER BY
+ --   MDSFFNomNominalPersonnelType,
+--    MDSPaidGradeDescription
+
+AS A
+GROUP BY MDSFFNomNominalPersonnelType,
+MDSPaidGradeDescription
