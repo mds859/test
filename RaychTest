@@ -1,0 +1,19 @@
+SELECT
+    PersonnelType,
+    MDSPaidGradeDescription,
+    COUNT(*) AS PersonnelCount
+
+FROM DMSIX_Data_People.PeopleMasterDataset
+
+WHERE MDSGenerationDate = (
+    SELECT MAX(MDSGenerationDate)
+    FROM DMSIX_Data_People.PeopleMasterDataset
+)
+
+GROUP BY
+    PersonnelType,
+    MDSPaidGradeDescription
+
+ORDER BY
+    PersonnelType,
+    MDSPaidGradeDescription
